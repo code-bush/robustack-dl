@@ -169,3 +169,51 @@ jobs:
             robustack-dl.cdx.json
             checksums.txt
           generate_release_notes: true
+
+  # Publishes the crate with crates.io Trusted Publishing (OIDC), so no long-lived
+  # crates.io token is stored anywhere: https://crates.io/docs/trusted-publishing
+  #
+  # One-time setup, outside this file:
+  #   1. crates.io -> robustack-dl -> Settings -> Trusted Publishing -> Add (GitHub):
+  #      owner "code-bush", repository "robustack-dl", workflow "ci.yml",
+  #      environment "crates-io".
+  #   2. GitHub -> Settings -> Environments -> "crates-io": add required reviewers so a
+  #      person approves each publish. A published version can be yanked, never deleted.
+  publish-crate:
+    needs: [release]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: crates-io
+    permissions:
+      contents: read
+      id-token: write # OIDC token exchange with crates.io
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # 2026-10-16
+        with:
+          toolchain: stable
+
+      # Fail before authenticating if the tag and Cargo.toml disagree
+      - name: Check tag matches crate version
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          crate_version="$(cargo metadata --no-deps --locked --format-version 1 | jq -r '.packages[0].version')"
+          if [ "v${crate_version}" != "$REF_NAME" ]; then
+            echo "::error::Tag ${REF_NAME} does not match crate version ${crate_version}"
+            exit 1
+          fi
+
+      - name: Authenticate with crates.io
+        id: auth
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+
+      - name: Publish to crates.io
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: cargo publish --locked
