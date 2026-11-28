@@ -8,12 +8,19 @@ Security fixes are listed under a **Security** heading with their advisory ident
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-11-28
+
+No source code changes from 1.2.1. This is the first release published to crates.io by CI,
+and it carries the 1.2.1 changes to crates.io, where 1.2.1 was not published.
+
 ### Changed
 - Tagged releases are published to crates.io by CI through Trusted Publishing (no stored
   API token), in a `crates-io` environment that can require approval, instead of a manual
   `cargo publish`.
 
 ## [1.2.1] - 2026-11-28
+
+Released on GitHub only. On crates.io these changes first appear in 1.2.2.
 
 ### Security
 Dependency updates that fix advisories published after 1.2.0 was built. The 1.2.0
@@ -81,7 +88,8 @@ Initial public release.
 - Rate limiting with jitter, proxy support, date filters and cookie-based authentication
   for paid content.
 
-[Unreleased]: https://github.com/code-bush/robustack-dl/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/code-bush/robustack-dl/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/code-bush/robustack-dl/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/code-bush/robustack-dl/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/code-bush/robustack-dl/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/code-bush/robustack-dl/compare/v1.0.0...v1.1.0
