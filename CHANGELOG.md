@@ -8,8 +8,22 @@ Security fixes are listed under a **Security** heading with their advisory ident
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-11-28
+
+### Security
+Dependency updates that fix advisories published after 1.2.0 was built. The 1.2.0
+pre-built binary contains the affected versions; this release does not.
+
+- `cookie` 0.18.2 to 0.18.3: RUSTSEC-2026-0594 (medium), private cookie nonces can repeat
+  in processes that fork.
+- `url` 2.5.8 to 2.5.9: RUSTSEC-2026-0592, stack overflow in `Url::origin()` on nested
+  `blob:` URLs.
+- `chrono` removed: RUSTSEC-2026-0543 flags it as unmaintained.
+
 ### Changed
-- Manifest timestamps are generated with the `time` crate; the `chrono` dependency is removed (#68).
+- Manifest timestamps are generated with the `time` crate; the `chrono` dependency is
+  removed (#68). The `downloaded_at` value in `manifest.json` now ends in `Z` where it
+  previously ended in `+00:00`. Both are valid RFC 3339 for the same instant.
 - Release binaries are built in a dedicated reusable workflow and carry a signed SLSA v1.0
   Build Level 3 provenance attestation in GitHub's attestation store. Releases no longer
   attach `robustack-dl.intoto.jsonl`; see "Verify provenance" in the README (#68).
@@ -62,7 +76,8 @@ Initial public release.
 - Rate limiting with jitter, proxy support, date filters and cookie-based authentication
   for paid content.
 
-[Unreleased]: https://github.com/code-bush/robustack-dl/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/code-bush/robustack-dl/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/code-bush/robustack-dl/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/code-bush/robustack-dl/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/code-bush/robustack-dl/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/code-bush/robustack-dl/releases/tag/v1.0.0
