@@ -7,6 +7,7 @@
 [![Crates.io](https://img.shields.io/crates/v/robustack-dl.svg)](https://crates.io/crates/robustack-dl)
 [![Snyk Security](https://snyk.io/test/github/code-bush/robustack-dl/badge.svg)](https://snyk.io/test/github/code-bush/robustack-dl)
 [![SLSA 3](https://slsa.dev/images/gh-badge-level3.svg)](https://slsa.dev)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17245/badge)](https://www.bestpractices.dev/projects/17245)
 [![Rust](https://img.shields.io/badge/Rust-1.88%2B-orange.svg)](https://www.rust-lang.org/)
 
 **RoBuStack-DL** is a tool for digital repair, cybersecurity awareness, and resilience against mis/dis/malinformation. It allows you to archive and audit web content with integrity.
@@ -267,8 +268,8 @@ cargo test -- --nocapture
 ### Test categories
 | Suite | Count | What it covers |
 |-------|-------|----------------|
-| Unit tests | 63 | CLI parsing, AppConfig, HttpClient, Manifest, Processor |
-| Integration tests | 30 | End-to-end binary: flags, exit codes, error messages |
+| Unit tests | 85 | CLI parsing, AppConfig, HttpClient, Manifest, Processor |
+| Integration tests | 20 | End-to-end binary: flags, exit codes, error messages |
 | Non-functional tests | 8 | Startup time, binary size, provenance headers, no unsafe/println |
 
 ---
