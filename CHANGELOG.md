@@ -8,6 +8,11 @@ Security fixes are listed under a **Security** heading with their advisory ident
 
 ## [Unreleased]
 
+### Changed
+- Tagged releases are published to crates.io by CI through Trusted Publishing (no stored
+  API token), in a `crates-io` environment that can require approval, instead of a manual
+  `cargo publish`.
+
 ## [1.2.1] - 2026-11-28
 
 ### Security
