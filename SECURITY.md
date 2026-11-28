@@ -3,8 +3,11 @@
 ## Supported Versions
 | Version | Supported          |
 | ------- | ------------------ |
-| 1.0.x   | :white_check_mark: |
-| < 1.0   | :x:                |
+| 1.2.x   | :white_check_mark: |
+| < 1.2   | :x:                |
+
+Security fixes are released as a new version and listed under a **Security** heading in
+[CHANGELOG.md](CHANGELOG.md).
 
 ## Reporting a Vulnerability
 

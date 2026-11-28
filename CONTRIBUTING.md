@@ -9,6 +9,36 @@ Please support us via our [Open Collective](https://opencollective.com/codebush-
 
 ---
 
+## How to Contribute
+
+### Reporting bugs and requesting features
+Use [GitHub Issues](https://github.com/code-bush/robustack-dl/issues/new/choose) and pick the
+bug report or feature request template. Search the
+[existing issues](https://github.com/code-bush/robustack-dl/issues?q=is%3Aissue) first; open and
+closed reports stay publicly searchable there.
+
+Do **not** open a public issue for a security vulnerability. Follow [SECURITY.md](SECURITY.md).
+
+### Submitting a change
+1. Fork the repository and create a branch from `main`.
+2. Make the change, with tests (see [Testing Policy](#testing-policy)).
+3. Run the format, lint and test commands listed under [Local Development Setup](#local-development-setup).
+4. Open a pull request against `main` and fill in the pull request template.
+5. The CI jobs (build, security, compliance) must pass before a maintainer merges.
+
+Commit messages reference a Jira ticket (see [Commit Message Format](#commit-message-format)).
+If you do not have access to the `DSO` Jira project, open a GitHub issue first and a
+maintainer will give you a ticket ID to use.
+
+### Testing Policy
+- New functionality **must** come with automated tests in the same pull request.
+- A bug fix **should** add a regression test that fails without the fix.
+- `cargo test` must pass in CI before a pull request is merged.
+
+Unit tests live next to the code in `src/`; end-to-end and non-functional tests live in `tests/`.
+
+---
+
 ## Architecture
 
 RoBustack-DL follows **clean architecture** with strict unidirectional dependencies:
@@ -53,7 +83,7 @@ RoBustack-DL follows **clean architecture** with strict unidirectional dependenc
 ### Prerequisites
 | Tool | Purpose | Install |
 |------|---------|---------
-| Rust 1.85+ | Compiler | `rustup update stable` |
+| Rust 1.88+ | Compiler | `rustup update stable` |
 | `pre-commit` | Git hook manager | `pip install pre-commit` |
 | `gitleaks` | Secret scanning | `brew install gitleaks` or [GitHub releases](https://github.com/gitleaks/gitleaks/releases) |
 | `cargo-deny` | License/advisory audit | `cargo install cargo-deny` |

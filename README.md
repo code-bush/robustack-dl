@@ -44,7 +44,7 @@ v1.2.0 and earlier ship `robustack-dl.intoto.jsonl` from the SLSA GitHub generat
 
 ### From Source
 
-**Prerequisites**: [Rust 1.85+](https://www.rust-lang.org/tools/install)
+**Prerequisites**: [Rust 1.88+](https://www.rust-lang.org/tools/install)
 
 #### Linux (Debian/Ubuntu)
 ```bash
@@ -278,8 +278,15 @@ We believe in **Digital Repair**. Just as we repair physical objects, we must al
 
 ---
 
+## Bug Reports and Feature Requests
+Report bugs and request features through [GitHub Issues](https://github.com/code-bush/robustack-dl/issues).
+For security vulnerabilities, follow [SECURITY.md](SECURITY.md) and do not open a public issue.
+
+## Changelog
+See [CHANGELOG.md](CHANGELOG.md) for the notable changes in each release.
+
 ## Contributing
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, pre-commit hooks, Jira commit conventions (`DSO-` prefix), and coding standards.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to submit a change, the testing policy, development setup, pre-commit hooks, Jira commit conventions (`DSO-` prefix), and coding standards.
 
 ## Security
 See [SECURITY.md](SECURITY.md) for our vulnerability disclosure policy.
