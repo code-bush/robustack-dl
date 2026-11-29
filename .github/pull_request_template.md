@@ -29,4 +29,4 @@ Please describe the tests that you ran to verify your changes.
 - [ ] I have added tests that prove my fix is effective or that my feature works
 - [ ] New and existing unit tests pass locally with my changes
 - [ ] I have included the AI Provenance header in all new `.rs` files
-- [ ] My commit messages follow the `DSO-<number>: Summary` format
+- [ ] My commit messages and pull request title follow Conventional Commits (`type: summary`)

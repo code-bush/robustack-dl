@@ -2,7 +2,7 @@
 # RoBustack-DL — Pre-Commit Configuration
 # =============================================================================
 # All hooks use local system tools to avoid network overhead.
-# Install: pip install pre-commit && pre-commit install --hook-type pre-commit --hook-type commit-msg
+# Install: pip install pre-commit && pre-commit install
 # =============================================================================
 
 repos:
@@ -11,16 +11,6 @@ repos:
   # ---------------------------------------------------------------------------
   - repo: local
     hooks:
-
-      # -----------------------------------------------------------------------
-      # Commit Message — Jira DSO- Prefix Enforcement
-      # -----------------------------------------------------------------------
-      - id: jira-commit-msg
-        name: "Jira DSO- Commit Message"
-        entry: python3 scripts/validate_jira_msg.py
-        language: system
-        stages: [commit-msg]
-        always_run: true
 
       # -----------------------------------------------------------------------
       # Rust Quality Gates (Rust 1.93.1 Stable)

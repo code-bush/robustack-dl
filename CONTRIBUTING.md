@@ -26,9 +26,7 @@ Do **not** open a public issue for a security vulnerability. Follow [SECURITY.md
 4. Open a pull request against `main` and fill in the pull request template.
 5. The CI jobs (build, security, compliance) must pass before a maintainer merges.
 
-Commit messages reference a Jira ticket (see [Commit Message Format](#commit-message-format)).
-If you do not have access to the `DSO` Jira project, open a GitHub issue first and a
-maintainer will give you a ticket ID to use.
+Commit messages follow Conventional Commits (see [Commit Message Format](#commit-message-format)).
 
 ### Testing Policy
 - New functionality **must** come with automated tests in the same pull request.
@@ -95,8 +93,8 @@ RoBustack-DL follows **clean architecture** with strict unidirectional dependenc
 git clone https://github.com/code-bush/robustack-dl.git
 cd robustack-dl
 
-# Install pre-commit hooks (pre-commit + commit-msg stages)
-pre-commit install --hook-type pre-commit --hook-type commit-msg
+# Install pre-commit hooks
+pre-commit install
 
 # Commit with your GitHub noreply address (Settings -> Emails); CI rejects other addresses
 git config --local user.email <ID+USERNAME@users.noreply.github.com>
@@ -132,25 +130,32 @@ cargo clippy -- -D warnings -W clippy::pedantic
 ---
 
 ## Commit Message Format
-Every commit **must** reference a Jira ticket from the `DSO` project:
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
 
 ```
-DSO-<number>: <Capitalized summary>
+<type>: <summary in the imperative, lower case, no trailing full stop>
 ```
+
+| Type | Use for |
+|------|---------|
+| `feat` | New functionality |
+| `fix` | Bug fix |
+| `security` | Security-relevant change (hardening, dependency advisory fix, CI gate) |
+| `docs` | Documentation only |
+| `test` | Tests only |
+| `ci` | CI workflow change |
+| `chore` | Maintenance, dependency bumps, releases |
+| `refactor` | Code change that neither fixes a bug nor adds a feature |
 
 **Examples:**
 ```
-DSO-42: Implement rate limiter with 20% jitter
-DSO-107: Fix SHA-256 manifest generation for large archives
+feat: add rate limiter with 20% jitter
+fix: correct SHA-256 manifest generation for large archives
+security: pin actions to commit SHAs
 ```
 
-**Rejected:**
-```
-fix                         # ❌ No Jira ID, lazy summary
-DSO-42: fix                 # ❌ Lazy summary
-DSO-42: implement thing     # ❌ Summary not capitalized
-Updated the thing           # ❌ No Jira ID
-```
+Pull requests are squash-merged, so the pull request title becomes the commit subject on
+`main` and should follow the same format.
 
 ---
 
@@ -158,7 +163,6 @@ Updated the thing           # ❌ No Jira ID
 
 | Hook | Stage | What It Checks |
 |------|-------|---------------|
-| `jira-commit-msg` | `commit-msg` | DSO- prefix, capitalized summary, no lazy messages |
 | `cargo-fmt` | `pre-commit` | Code formatting (`cargo fmt --check`) |
 | `cargo-clippy` | `pre-commit` | Lints: pedantic + nursery, deny warnings |
 | `cargo-test-doc` | `pre-commit` | Doc examples compile and pass |
