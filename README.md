@@ -287,7 +287,7 @@ For security vulnerabilities, follow [SECURITY.md](SECURITY.md) and do not open 
 See [CHANGELOG.md](CHANGELOG.md) for the notable changes in each release.
 
 ## Contributing
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to submit a change, the testing policy, development setup, pre-commit hooks, Jira commit conventions (`DSO-` prefix), and coding standards.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to submit a change, the testing policy, development setup, pre-commit hooks, commit message conventions, and coding standards.
 
 ## Security
 See [SECURITY.md](SECURITY.md) for our vulnerability disclosure policy.
