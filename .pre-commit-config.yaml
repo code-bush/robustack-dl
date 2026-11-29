@@ -70,6 +70,17 @@ repos:
         types: [rust]
 
       # -----------------------------------------------------------------------
+      # Privacy — commit email allowlist (also enforced in CI)
+      # -----------------------------------------------------------------------
+      - id: commit-email-check
+        name: "Commit email on allowlist"
+        entry: scripts/check_commit_emails.sh
+        language: script
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
+
+      # -----------------------------------------------------------------------
       # Hardware-Level Security — GPG Signing
       # -----------------------------------------------------------------------
       - id: gpg-signing-check
