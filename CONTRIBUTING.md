@@ -206,8 +206,16 @@ trade-off for development velocity in a sole-maintainer context. Mitigations in 
 - CI gates (build, security scan, compliance) must pass before merge.
 - Branch protection prevents direct pushes and force-pushes to `main`.
 - Signed commits are required on `main` (organisation ruleset).
-- Tag safety ruleset prevents tag deletion and update.
+- Tag safety ruleset prevents tag creation, update and deletion. The maintainer lifts it
+  only for the moment a signed release tag is pushed.
+- CI rejects any pull request containing a commit whose author or committer email is not a
+  GitHub noreply or `cod.ebu.sh` address (`compliance` job, `scripts/check_commit_emails.sh`).
+- Publishing to crates.io happens only from CI, through Trusted Publishing with no stored
+  API token. The `crates-io` environment requires an explicit approval for each publish,
+  accepts release tags (`v*.*.*`) only, and cannot be bypassed by administrators.
+- Release binaries carry signed build provenance (see "Verify provenance" in the README).
 - Dependabot alerts enabled for dependency vulnerabilities.
 
 When a second contributor joins, update the rulesets to require at least one approving
-review (`required_approving_review_count: 1`).
+review (`required_approving_review_count: 1`) and add them as a second reviewer on the
+`crates-io` environment, so a release does not depend on one person.
