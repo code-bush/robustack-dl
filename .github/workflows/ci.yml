@@ -90,6 +90,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the commit email check walks the pushed range
+          persist-credentials: false
+
+      # Blocks a merge when a commit or tag carries an email outside the allowlist
+      # (GitHub noreply addresses and cod.ebu.sh). The organisation's plan does not
+      # enforce ruleset metadata restrictions, so this job is the server-side check.
+      - name: Check commit and tag emails
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            bash scripts/check_commit_emails.sh "${PR_BASE_SHA}..${PR_HEAD_SHA}"
+          elif [ "$REF_TYPE" = "tag" ]; then
+            bash scripts/check_commit_emails.sh "$PUSH_AFTER"
+            bash scripts/check_commit_emails.sh --tag "$REF_NAME"
+          elif [ -z "$PUSH_BEFORE" ] || [ "$PUSH_BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            bash scripts/check_commit_emails.sh "$PUSH_AFTER"
+          else
+            bash scripts/check_commit_emails.sh "${PUSH_BEFORE}..${PUSH_AFTER}"
+          fi
 
       - name: Check for AI Provenance Header
         run: |

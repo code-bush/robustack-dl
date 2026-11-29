@@ -98,6 +98,9 @@ cd robustack-dl
 # Install pre-commit hooks (pre-commit + commit-msg stages)
 pre-commit install --hook-type pre-commit --hook-type commit-msg
 
+# Commit with your GitHub noreply address (Settings -> Emails); CI rejects other addresses
+git config --local user.email <ID+USERNAME@users.noreply.github.com>
+
 # Enable GPG signing
 git config --local commit.gpgsign true
 git config --local user.signingkey <YOUR-GPG-KEY-ID>
@@ -163,6 +166,7 @@ Updated the thing           # ❌ No Jira ID
 | `cargo-deny` | `pre-commit` | Unauthorized licenses, vulnerable deps |
 | `ai-provenance-header` | `pre-commit` | AI Provenance & HITL metadata block in `.rs` files |
 | `gpg-signing-check` | `pre-commit` | Warns if `commit.gpgsign` is not `true` |
+| `commit-email-check` | `pre-commit` | Author and committer email is a GitHub noreply or `cod.ebu.sh` address |
 
 ---
 
