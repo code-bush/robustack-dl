@@ -164,11 +164,10 @@ Pull requests are squash-merged, so the pull request title becomes the commit su
 | Hook | Stage | What It Checks |
 |------|-------|---------------|
 | `cargo-fmt` | `pre-commit` | Code formatting (`cargo fmt --check`) |
-| `cargo-clippy` | `pre-commit` | Lints: pedantic + nursery, deny warnings |
-| `cargo-test-doc` | `pre-commit` | Doc examples compile and pass |
+| `cargo-clippy` | `pre-commit` | Lints: pedantic, deny warnings (same command as CI) |
 | `gitleaks` | `pre-commit` | High-entropy tokens, private keys |
 | `cargo-deny` | `pre-commit` | Unauthorized licenses, vulnerable deps |
-| `ai-provenance-header` | `pre-commit` | AI Provenance & HITL metadata block in `.rs` files |
+| `ai-provenance-header` | `pre-commit` | AI Provenance & HITL metadata block in `.rs` files under `src/` |
 | `gpg-signing-check` | `pre-commit` | Warns if `commit.gpgsign` is not `true` |
 | `commit-email-check` | `pre-commit` | Author and committer email is a GitHub noreply or `cod.ebu.sh` address |
 
