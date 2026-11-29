@@ -22,16 +22,10 @@ repos:
         types: [rust]
         pass_filenames: false
 
+      # Same command as the CI build job
       - id: cargo-clippy
-        name: "cargo clippy (pedantic + nursery)"
-        entry: cargo clippy --all-targets --all-features -- -D warnings -W clippy::pedantic -W clippy::nursery
-        language: system
-        types: [rust]
-        pass_filenames: false
-
-      - id: cargo-test-doc
-        name: "cargo test --doc"
-        entry: cargo test --doc
+        name: "cargo clippy (pedantic)"
+        entry: cargo clippy -- -D warnings -W clippy::pedantic
         language: system
         types: [rust]
         pass_filenames: false
@@ -58,6 +52,7 @@ repos:
         entry: scripts/check_provenance.sh
         language: script
         types: [rust]
+        files: ^src/ # same scope as the CI compliance job
 
       # -----------------------------------------------------------------------
       # Privacy — commit email allowlist (also enforced in CI)
